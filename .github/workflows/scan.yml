@@ -6,8 +6,9 @@ on:
     - cron: '17 0 * * 2-6'
     # Midday backup only (Philip 2026-11-17 / 指原). Primary trigger is
     # the 07:30 JST routine via workflow_dispatch. This cron is
-    # 14:23 JST daily (`23 5 * * *` UTC), odd minute, not :00/:30.
-    - cron: '23 5 * * *'
+    # 14:23 JST Tue-Sat (`23 5 * * 2-6` UTC; Chung 2026-12-20: no weekend
+    # runs, they overwrote live QQscan A with a non-session list).
+    - cron: '23 5 * * 2-6'
   workflow_dispatch: # 允許隨時手動點擊按鈕執行
 
 # 💡 新增這兩行：強制 GitHub Actions 提前採用 Node.js 24 執行環境，徹底消除警告！
@@ -97,3 +98,4 @@ jobs:
           exit 1
         fi
         echo "ExtraScan QQscan dispatch accepted."
+
