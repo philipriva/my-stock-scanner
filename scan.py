@@ -145,6 +145,9 @@ def process_batch(chunk_tickers):
 
 
 if __name__ == "__main__":
+    # Overwrite mode (Chung 2026-12-20 Tier 2): truncate today's output first
+    # so reruns on the same UTC date do not append/stack duplicate symbols.
+    open(FILE_NAME, "w", encoding="utf-8").close()
     start_time = time.time()
     all_tickers = get_nasdaq_list()
 
@@ -172,3 +175,4 @@ if __name__ == "__main__":
     end_time = time.time()
     print("-" * 50)
     print(f"🏆 掃描與清理完成！總耗時: {(end_time - start_time)/60:.1f} 分鐘")
+
